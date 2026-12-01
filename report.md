@@ -65,4 +65,12 @@ Trên test, độ chính xác ảnh gốc gần như giữ nguyên (0.9845 so v�
 
 ## Bonus · Diffusion
 
-(Đang chạy `diffuse.py --epochs 3`, sẽ cập nhật kết quả.)
+Hoàn thành TODO-A `attention()`, TODO-D1 `q_sample()` và TODO-D2 `diffusion_loss()`; ba test attention và hai test diffusion PASS. Chạy `python diffuse.py --epochs 3` trên CPU: TinyUNet 349,633 tham số, loss từ 0.1323 (epoch 1) xuống 0.0364 (epoch 3), train mất 2773.8 s (máy đang chạy song song các thí nghiệm khác nên chậm hơn ước tính). Lấy mẫu bằng DDIM, eta = 1, 64 ảnh mỗi lần (`diffusion.csv`):
+
+| Lần gọi mạng | Thời gian cho 64 ảnh (s) | ms mỗi lần gọi | Ảnh |
+|---|---|---|---|
+| 200 | 75.65 | 378.2 | `samples_200.png` |
+| 20 | 6.49 | 324.7 | `samples_20.png` |
+| 5 | 1.66 | 331.2 | `samples_5.png` |
+
+Thời gian sinh ảnh tỉ lệ gần như tuyến tính với số lần gọi U-Net: mỗi lần gọi tốn khoảng 0.33–0.38 s cho batch 64, nên giảm từ 200 xuống 20 lần gọi giúp nhanh hơn khoảng 11.7 lần, và xuống 5 lần gọi nhanh hơn khoảng 45.6 lần. Chất lượng đánh đổi theo hướng ngược lại. Ở 200 lần gọi, nét chữ mảnh, liền và sạch nền, nhiều ảnh đọc được thành chữ số (1, 3, 7, 9, 0). Ở 20 lần gọi, hình dạng vẫn giống chữ số nhưng nét dày và méo hơn, nhiều ảnh mơ hồ. Ở 5 lần gọi, nét bị nhoè, lấm tấm nhiễu, phần lớn ảnh chỉ còn dáng chữ số. Với model nhỏ, train 3 epoch, 20 bước là điểm cân bằng hợp lý giữa tốc độ và chất lượng; cần đánh giá định lượng (ví dụ cho một classifier như CNN ở trên chấm ảnh sinh) để kết luận chắc chắn hơn.

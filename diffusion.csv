@@ -1,0 +1,4 @@
+sampler,network_calls,batch,seconds_for_64,ms_per_call,params,seed,epochs,T,n_train,train_s,device,torch
+ddim_eta1,200,64,75.65,378.2,349633,0,3,200,55000,2773.8,cpu,2.15.0+cpu
+ddim_eta1,20,64,6.49,324.7,349633,0,3,200,55000,2773.8,cpu,2.15.0+cpu
+ddim_eta1,5,64,1.66,331.2,349633,0,3,200,55000,2773.8,cpu,2.15.0+cpu
